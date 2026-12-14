@@ -29,32 +29,91 @@ html {
 
 body {
   overflow-x: hidden;
+  background-color: #0b0b0e;
+  background-image:
+    radial-gradient(ellipse 80% 45% at 50% -10%, rgba(16, 185, 129, 0.085), transparent 65%),
+    radial-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+  background-size: 100% 100%, 26px 26px;
+  background-attachment: scroll, fixed;
 }
 
-/* Calm Editorial Card Surface */
+/* Fresh Emerald Tactile Spotlight Card */
 .spotlight-card {
   position: relative;
-  background: rgba(17, 17, 20, 0.72);
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  background: rgba(18, 18, 22, 0.78);
+  transition:
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.24s ease,
+    background-color 0.24s ease,
+    box-shadow 0.24s ease;
+}
+
+.spotlight-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    360px circle at var(--mx, 50%) var(--my, 50%),
+    rgba(52, 211, 153, 0.095),
+    transparent 65%
+  );
+  transition: opacity 0.28s ease;
+  z-index: 0;
 }
 
 .spotlight-card:hover {
-  background: rgba(24, 24, 27, 0.78);
+  transform: translateY(-2px);
+  background: rgba(24, 24, 29, 0.88);
+  border-color: rgba(52, 211, 153, 0.28);
+  box-shadow: 0 12px 30px -14px rgba(0, 0, 0, 0.65);
+}
+
+.spotlight-card:hover::before {
+  opacity: 1;
 }
 
 /* Tactile Control Transitions */
 .spring-pill {
   transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.18s ease,
+    background-color 0.18s ease,
+    color 0.18s ease,
+    box-shadow 0.18s ease;
+}
+
+.spring-pill:hover {
+  transform: translateY(-1px);
+}
+
+.spring-pill:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.spring-icon {
+  transition:
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     border-color 0.18s ease,
     background-color 0.18s ease,
     color 0.18s ease;
 }
 
-.spring-icon {
-  transition:
-    border-color 0.18s ease,
-    background-color 0.18s ease,
-    color 0.18s ease;
+@keyframes softPulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.85);
+  }
+}
+
+.animate-soft-pulse {
+  animation: softPulse 2.4s ease-in-out infinite;
 }
 
 /* Entrance & Filter Stagger Animations */

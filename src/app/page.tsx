@@ -534,6 +534,43 @@ const FEATURED_APPS: FeaturedApp[] = [
       note: 'Kode sumber lengkap beserta panduan build (Android/Windows/Web) tersedia di GitHub.',
     },
   },
+  {
+    id: 'enwave',
+    title: 'EnWave — Cross-Platform Music Player & LAN Sync',
+    tagline: 'Desktop & Native Android Audio Monorepo · Rust + Tauri v2 + Kotlin',
+    year: '2026',
+    badge: 'Desktop & Android',
+    category: ['software'],
+    image: '/enwave-icon.svg',
+    description:
+      'Pemutar musik lintas platform (Tauri v2 Desktop & Android native Jetpack Compose) dengan audio engine Rust dan sinkronisasi LAN via WebSocket + QR pairing.',
+    highlights: [
+      'Rust Audio & Sync Core (symphonia, rodio, rusqlite, Axum WebSocket LAN Sync)',
+      'Native Android (Kotlin, Jetpack Compose, Media3 ExoPlayer) + Tauri v2 Desktop',
+    ],
+    tech: ['Rust', 'Tauri v2', 'Kotlin', 'Jetpack Compose', 'TypeScript', 'Axum WebSocket'],
+    links: [
+      {
+        label: 'GitHub ↗',
+        url: 'https://github.com/EdvanVPRoject/enwave',
+        primary: true,
+      },
+    ],
+    modalDetails: {
+      kicker: 'Cross-Platform Music Player Monorepo · 2026',
+      summary:
+        'Monorepo pemutar musik lintas platform dan sinkronisasi jaringan lokal (LAN) yang menggabungkan audio engine performa tinggi berbasis Rust, antarmuka desktop Tauri v2 + TypeScript/Vite, serta aplikasi Android native dengan Kotlin, Jetpack Compose, dan Media3 ExoPlayer.',
+      bullets: [
+        'Rust Audio & Storage Core (enwave-core): Decoding & playback audio berbasis symphonia dan rodio, database SQLite (rusqlite), offline downloader, pencarian online, serta mesin rekomendasi.',
+        'LAN Sync Server (enwave-sync): Server sinkronisasi HTTP & WebSocket berbasis Axum dengan penemuan perangkat di jaringan lokal (LAN discovery) dan pairing cepat menggunakan QR Code.',
+        'Aplikasi Desktop (Tauri v2 + Vite): Wrapper desktop ringan berbasis Tauri v2 yang memadukan UI TypeScript modern dengan backend Rust native.',
+        'Pengalaman Native Android: Pemutaran latar belakang gapless melalui Media3 ExoPlayer, parser lirik, unduhan offline, sanitasi metadata, dan klien sinkronisasi langsung ke desktop.',
+      ],
+      results:
+        'Menyatukan ekosistem desktop dan Android dalam satu arsitektur monorepo teruji (UI tests + Rust workspace tests) dengan lisensi terbuka Apache 2.0.',
+      note: 'Kode sumber lengkap monorepo (Rust crates, Tauri v2, Vite UI, dan Kotlin Android) tersedia di GitHub.',
+    },
+  },
 ];
 
 const RESEARCH_PROJECTS: ResearchProject[] = [
@@ -650,17 +687,17 @@ const ENGINEERING_PILLARS: EngineeringPillar[] = [
     id: 'fullstack',
     title: 'Fullstack & Mobile',
     description:
-      'Membangun aplikasi web & lintas-platform menggunakan ReactJS, Next.js 15, TypeScript, Node.js, REST API, dan Flutter yang responsif di semua perangkat.',
-    projectIds: ['eninformasi', 'endoclens-pdf', 'encross', 'enlife', 'smart-pos', 'enclip'],
-    ctaLabel: 'Lihat 6 Proyek Terkait',
+      'Membangun aplikasi web & lintas-platform menggunakan React 19, Next.js, TypeScript, Rust/Tauri, Kotlin, dan Flutter yang responsif di semua perangkat.',
+    projectIds: ['eninformasi', 'endoclens-pdf', 'encross', 'enlife', 'enwave', 'smart-pos', 'enclip'],
+    ctaLabel: 'Lihat 7 Proyek Terkait',
   },
   {
     id: 'qa',
     title: 'Quality Assurance (QA)',
     description:
       'Memastikan aplikasi stabil dan bebas bug lewat Unit Testing, API Testing dengan Postman, User Acceptance Testing (UAT), dan optimasi Lighthouse 100%.',
-    projectIds: ['endoclens-pdf', 'eninformasi', 'encross', 'smart-parking'],
-    ctaLabel: 'Lihat 4 Proyek Terkait',
+    projectIds: ['endoclens-pdf', 'eninformasi', 'encross', 'enwave', 'smart-parking'],
+    ctaLabel: 'Lihat 5 Proyek Terkait',
   },
   {
     id: 'data',
@@ -723,8 +760,8 @@ const EXPERTISE_DATA: ExpertiseItem[] = [
           'Git & GitHub',
         ],
       highlightMetric:
-        '5 aplikasi telah dibangun dan dipublikasikan (EnInformasi Hub, ENDocLens-PDF, ENCLip, ENCross, ENLife) mencakup platform web, mobile Android, dan desktop Windows.',
-      relatedProjectIds: ['eninformasi', 'endoclens-pdf', 'enclip', 'encross', 'enlife'],
+        '6 aplikasi telah dibangun dan dipublikasikan (EnInformasi Hub, ENDocLens-PDF, ENCross, ENCLip, ENLife, EnWave) mencakup platform web, mobile Android, dan desktop Windows.',
+      relatedProjectIds: ['eninformasi', 'endoclens-pdf', 'enclip', 'encross', 'enlife', 'enwave'],
     },
   },
   {
@@ -899,8 +936,9 @@ function SectionKicker({
   className?: string;
 }) {
   return (
-    <p className={`font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-500 select-none ${className}`}>
-      {label}
+    <p className={`inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.14em] text-zinc-400 select-none ${className}`}>
+      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400/90" aria-hidden="true" />
+      <span>{label}</span>
     </p>
   );
 }
@@ -936,6 +974,38 @@ export default function PortfolioPage() {
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [localTime, setLocalTime] = useState<string>('');
+
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('id-ID', {
+          timeZone: 'Asia/Jakarta',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: false,
+        }).format(new Date());
+        setLocalTime(`${formatted} WIB`);
+      } catch {
+        setLocalTime('');
+      }
+    };
+    updateClock();
+    const timer = setInterval(updateClock, 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  useEffect(() => {
+    const handlePointerMove = (e: PointerEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest?.('.spotlight-card') as HTMLElement | null;
+      if (!target) return;
+      const rect = target.getBoundingClientRect();
+      target.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+      target.style.setProperty('--my', `${e.clientY - rect.top}px`);
+    };
+    document.addEventListener('pointermove', handlePointerMove, { passive: true });
+    return () => document.removeEventListener('pointermove', handlePointerMove);
+  }, []);
 
   const handleCopyEmail = () => {
     if (typeof navigator !== 'undefined' && navigator.clipboard) {
@@ -1294,9 +1364,20 @@ export default function PortfolioPage() {
             {/* Left Column */}
             <div className="space-y-5 sm:space-y-6 lg:col-span-7 xl:col-span-8 flex flex-col justify-between">
               <div className="space-y-3.5 sm:space-y-5">
-                <p className="animate-fade-in-up hidden sm:block font-mono text-xs tracking-wide text-zinc-400">
-                  IT System &amp; Data Automation Intern @ Garudafood · S1 Sistem Komputer UNIKOM
-                </p>
+                <div className="animate-fade-in-up hidden sm:flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs tracking-wide text-zinc-400">
+                  <span className="inline-flex items-center gap-1.5 text-zinc-300">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-soft-pulse" />
+                    <span>IT System &amp; Data Automation Intern @ Garudafood</span>
+                  </span>
+                  <span className="text-zinc-600">·</span>
+                  <span>S1 Sistem Komputer UNIKOM</span>
+                  {localTime && (
+                    <>
+                      <span className="text-zinc-600">·</span>
+                      <span className="text-zinc-500">Bandung, {localTime}</span>
+                    </>
+                  )}
+                </div>
 
                 <div className="animate-fade-in-up delay-75">
                   <h1 className="font-heading text-2xl sm:text-4xl lg:text-5xl font-bold tracking-tight leading-[1.16] sm:leading-[1.15] text-zinc-100">
@@ -1312,28 +1393,28 @@ export default function PortfolioPage() {
                 <div className="animate-fade-in-up delay-225 grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3 pt-1">
                   <a
                     href="#projects"
-                    className="spring-pill col-span-2 sm:col-span-1 sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg bg-zinc-100 px-5 py-2.5 text-sm font-medium text-zinc-950 hover:bg-white"
+                    className="spring-pill group col-span-2 sm:col-span-1 sm:w-auto inline-flex items-center justify-center gap-1.5 rounded-lg bg-emerald-400 px-5 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-300 shadow-[0_6px_20px_-8px_rgba(16,185,129,0.55)]"
                   >
                     <span>Lihat Proyek</span>
-                    <span>↓</span>
+                    <span className="transition-transform duration-200 group-hover:translate-y-0.5">↓</span>
                   </a>
                   <button
                     type="button"
                     onClick={handleOpenCvModal}
-                    className="spring-pill inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium text-zinc-200 hover:border-zinc-700 hover:text-white cursor-pointer whitespace-nowrap"
+                    className="spring-pill inline-flex items-center justify-center gap-1.5 rounded-lg border border-zinc-800 bg-zinc-900 px-4 sm:px-5 py-2.5 text-xs sm:text-sm font-medium text-zinc-200 hover:border-emerald-400/40 hover:text-white cursor-pointer whitespace-nowrap"
                   >
-                    <Eye className="h-3.5 w-3.5 text-zinc-400" />
+                    <Eye className="h-3.5 w-3.5 text-emerald-400/90" />
                     <span>Lihat CV</span>
                   </button>
                   <button
                     type="button"
                     onClick={handleCopyEmail}
-                    className="spring-pill inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-zinc-800 bg-zinc-900/90 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-medium text-zinc-300 hover:border-zinc-700 hover:text-white cursor-pointer whitespace-nowrap"
+                    className="spring-pill inline-flex items-center justify-center gap-1.5 sm:gap-2 rounded-lg border border-zinc-800 bg-zinc-900/90 px-3.5 sm:px-4 py-2.5 text-xs sm:text-sm font-medium text-zinc-300 hover:border-emerald-400/40 hover:text-white cursor-pointer whitespace-nowrap"
                   >
                     {copiedEmail ? (
                       <>
-                        <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-zinc-200 shrink-0" />
-                        <span className="text-zinc-100 font-medium">Email Tersalin</span>
+                        <Check className="h-3.5 w-3.5 sm:h-4 sm:w-4 text-emerald-400 shrink-0" />
+                        <span className="text-emerald-300 font-medium">Email Tersalin!</span>
                       </>
                     ) : (
                       <>
@@ -1357,7 +1438,7 @@ export default function PortfolioPage() {
                 </div>
                 <div>
                   <p className="font-heading text-lg sm:text-2xl font-bold text-zinc-100">
-                    5 Aplikasi
+                    6 Aplikasi
                   </p>
                   <p className="mt-0.5 text-[11px] sm:text-xs text-zinc-400 leading-tight">
                     Web, Desktop &amp; Mobile
@@ -1376,19 +1457,19 @@ export default function PortfolioPage() {
 
             {/* Right Column: Clean Portrait Frame */}
             <div className="animate-fade-in-up delay-150 order-first lg:order-last lg:col-span-5 xl:col-span-4 flex flex-col items-stretch sm:items-center lg:items-end justify-center h-full">
-              <div className="group relative flex w-full sm:max-w-[310px] lg:max-w-[340px] flex-row sm:flex-col items-center sm:items-stretch gap-3.5 sm:gap-0 rounded-xl border border-zinc-800/90 bg-zinc-900/40 p-2.5 sm:p-3">
+              <div className="spotlight-card group relative flex w-full sm:max-w-[310px] lg:max-w-[340px] flex-row sm:flex-col items-center sm:items-stretch gap-3.5 sm:gap-0 rounded-xl border border-zinc-800/90 p-2.5 sm:p-3">
                 <div className="relative h-24 w-20 sm:h-auto sm:w-full sm:aspect-[4/5] lg:min-h-[360px] shrink-0 overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950">
                   <Image
                     src="/profile-wisuda.jpg"
                     alt="Edvan Nuriana Putra Septia, S.Kom."
                     fill
                     sizes="(max-width: 640px) 80px, (max-width: 1280px) 310px, 340px"
-                    className="object-cover object-top"
+                    className="object-cover object-top transition-transform duration-500 ease-out group-hover:scale-[1.03]"
                     priority
                   />
                 </div>
 
-                <div className="min-w-0 flex-1 sm:flex-none sm:pt-3 sm:pb-0.5 text-left sm:text-center">
+                <div className="relative z-10 min-w-0 flex-1 sm:flex-none sm:pt-3 sm:pb-0.5 text-left sm:text-center">
                   <h2 className="font-heading text-sm sm:text-base font-semibold tracking-tight text-zinc-100 leading-snug">
                     Edvan Nuriana Putra Septia, S.Kom.
                   </h2>
@@ -1423,12 +1504,12 @@ export default function PortfolioPage() {
                 </div>
                 <div className="grid grid-cols-1 gap-2 text-zinc-400">
                   <div className="flex items-start justify-between gap-3">
-                    <span className="text-zinc-500 shrink-0">Status Saat Ini:</span>
-                    <span className="text-right font-medium text-emerald-300">Magang di Garudafood (Nov 2026 – Mei 2027)</span>
+                    <span className="text-zinc-500 shrink-0">Status:</span>
+                    <span className="text-right font-medium text-zinc-100">Magang · PT Garudafood (6 Bulan)</span>
                   </div>
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-zinc-500 shrink-0">Ketersediaan:</span>
-                    <span className="text-right font-medium text-zinc-200">Full-Time mulai Mei 2027 · Terbuka Freelance</span>
+                    <span className="text-right font-medium text-zinc-200">Full-Time Mei 2027 · Freelance</span>
                   </div>
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-zinc-500 shrink-0">Mobilitas:</span>
@@ -1475,62 +1556,43 @@ export default function PortfolioPage() {
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
                   {/* Pengalaman Industri Aktif: Garudafood */}
-                  <div className="sm:col-span-2 rounded-xl border border-emerald-500/30 bg-zinc-950/75 p-4 space-y-2.5">
-                    <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="spotlight-card sm:col-span-2 rounded-xl border border-zinc-700/80 p-4 space-y-2">
+                    <div className="relative z-10 flex flex-wrap items-baseline justify-between gap-2">
                       <div>
-                        <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-xs sm:text-sm font-semibold text-zinc-100">
-                            IT System &amp; Data Automation Intern
-                          </span>
-                          <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
-                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
-                            Aktif · Program 6 Bulan
-                          </span>
-                        </div>
-                        <p className="mt-0.5 text-xs font-medium text-zinc-300">
-                          PT Garudafood Putra Putri Jaya Tbk
-                        </p>
+                        <span className="text-xs sm:text-sm font-semibold text-zinc-100 block">
+                          IT System &amp; Data Automation Intern
+                        </span>
+                        <span className="inline-flex items-center gap-1.5 text-[11px] text-zinc-400">
+                          <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 animate-soft-pulse shrink-0" />
+                          <span>PT Garudafood Putra Putri Jaya Tbk · Program Magang 6 Bulan</span>
+                        </span>
                       </div>
-                      <span className="font-mono text-[10px] text-zinc-400 shrink-0">
-                        15 Nov 2026 — Mei 2027
+                      <span className="font-mono text-[10px] text-emerald-300/85 shrink-0">
+                        Nov 2026 — Mei 2027
                       </span>
                     </div>
-                    <p className="text-xs leading-relaxed text-zinc-400">
-                      Mengembangkan sistem web operasional mobile-first/PWA (React 19, TypeScript, Tailwind CSS v4, Vite, Recharts) dengan backend serverless Cloudflare Workers &amp; D1 (SQLite), mengotomatisasi pelaporan &amp; audit data lintas Microsoft Excel, Power BI, Google Sheets/Apps Script (API 2-arah), SheetJS, dan Python (<code className="text-zinc-300">openpyxl</code>), serta menjaga keandalan kode melalui Vitest (unit &amp; parity testing), TypeScript strict check, dan deployment Wrangler CLI.
+                    <p className="relative z-10 text-xs leading-relaxed text-zinc-400">
+                      Mengembangkan aplikasi web operasional mobile-first/PWA dan Edge REST API, mengotomatisasi pengolahan, audit, serta pelaporan data lintas spreadsheet hingga dashboard BI, dan menjaga konsistensi kalkulasi melalui unit &amp; parity testing.
                     </p>
-                    <div className="flex flex-wrap gap-1.5 pt-0.5">
-                      {[
-                        'React 19 & TypeScript',
-                        'Cloudflare Workers & D1',
-                        'Power BI & Excel',
-                        'Google Apps Script',
-                        'SheetJS & Python',
-                        'Vitest & Wrangler',
-                      ].map((tag) => (
-                        <span
-                          key={tag}
-                          className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2 py-0.5 font-mono text-[10px] text-zinc-300"
-                        >
-                          {tag}
-                        </span>
-                      ))}
-                    </div>
+                    <p className="relative z-10 border-t border-zinc-800/80 pt-2 font-mono text-[10px] leading-relaxed text-zinc-400">
+                      React 19 · TypeScript · Tailwind v4 · Vite · Recharts · Cloudflare Workers &amp; D1 · Power BI · Excel · Apps Script · SheetJS · Python · Vitest
+                    </p>
                   </div>
-                  <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-4 space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="spotlight-card rounded-xl border border-zinc-800/80 p-4 space-y-1.5">
+                    <div className="relative z-10 flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-zinc-100">Product Builder &amp; Fullstack</span>
                       <span className="font-mono text-[10px] text-zinc-500">2025—2026</span>
                     </div>
-                    <p className="text-xs leading-relaxed text-zinc-400">
-                      Merancang dan merilis 5 aplikasi mandiri lintas platform (Web edge, Desktop PyQt6, P2P WebRTC, Flutter Offline) dengan pengujian QA terstruktur.
+                    <p className="relative z-10 text-xs leading-relaxed text-zinc-400">
+                      Merancang dan merilis 6 aplikasi mandiri lintas platform (Web edge, Desktop PyQt6/Tauri, P2P WebRTC, Flutter &amp; Kotlin Android) dengan pengujian QA terstruktur.
                     </p>
                   </div>
-                  <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-4 space-y-1.5">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="spotlight-card rounded-xl border border-zinc-800/80 p-4 space-y-1.5">
+                    <div className="relative z-10 flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-zinc-100">Peneliti &amp; Penulis Jurnal SINTA</span>
                       <span className="font-mono text-[10px] text-zinc-500">2025—2026</span>
                     </div>
-                    <p className="text-xs leading-relaxed text-zinc-400">
+                    <p className="relative z-10 text-xs leading-relaxed text-zinc-400">
                       Merancang sistem IoT POS real-time berbasis ESP32 + Load Cell (penulis pertama di Jurnal Biner) serta komparasi ML medis pada 579 data klinis (Jurnal Komputika).
                     </p>
                   </div>
@@ -1843,22 +1905,31 @@ export default function PortfolioPage() {
           <div className="grid gap-4 sm:gap-5 md:grid-cols-2">
             {EXPERTISE_DATA.map((item, idx) => {
               const domainSkills = SKILL_KEYWORDS.filter((kw) => kw.domain === item.id);
+              const accentDot =
+                item.id === 'fullstack'
+                  ? 'bg-amber-400'
+                  : item.id === 'qa'
+                    ? 'bg-sky-400'
+                    : item.id === 'data'
+                      ? 'bg-emerald-400'
+                      : 'bg-rose-400';
               return (
                 <div
                   key={item.id}
                   data-reveal
                   data-delay={String((idx % 2) + 1)}
                   onClick={() => handleOpenExpertiseModal(item)}
-                  className="spotlight-card group flex flex-col justify-between rounded-xl border border-zinc-800/90 p-5 sm:p-6 hover:border-zinc-700 cursor-pointer"
+                  className="spotlight-card group flex flex-col justify-between rounded-xl border border-zinc-800/90 p-5 sm:p-6 cursor-pointer"
                 >
-                  <div>
+                  <div className="relative z-10">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-heading text-base font-semibold text-zinc-100 leading-snug group-hover:text-white transition-colors">
-                        {item.title}
+                      <h3 className="font-heading inline-flex items-center gap-2 text-base font-semibold text-zinc-100 leading-snug group-hover:text-white transition-colors">
+                        <span className={`h-2 w-2 rounded-full shrink-0 ${accentDot}`} aria-hidden="true" />
+                        <span>{item.title}</span>
                       </h3>
-                      <span className="inline-flex shrink-0 items-center gap-1 text-xs text-zinc-500 group-hover:text-zinc-200 transition-colors">
+                      <span className="inline-flex shrink-0 items-center gap-1 text-xs text-zinc-500 group-hover:text-emerald-300 transition-colors">
                         <span>Detail</span>
-                        <ArrowUpRight className="h-3.5 w-3.5" />
+                        <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
                       </span>
                     </div>
 
@@ -1867,11 +1938,11 @@ export default function PortfolioPage() {
                     </p>
                   </div>
 
-                  <div className="mt-4 border-t border-zinc-800/70 pt-4 flex flex-wrap gap-1.5">
+                  <div className="relative z-10 mt-4 border-t border-zinc-800/70 pt-4 flex flex-wrap gap-1.5">
                     {domainSkills.map((kw) => (
                       <span
                         key={kw.name}
-                        className="rounded-md border border-zinc-800/80 bg-zinc-950/70 px-2.5 py-1 font-mono text-[11px] text-zinc-300"
+                        className="rounded-md border border-zinc-800/80 bg-zinc-950/70 px-2.5 py-1 font-mono text-[11px] text-zinc-300 transition-colors group-hover:border-zinc-700/90"
                       >
                         {kw.name}
                       </span>
