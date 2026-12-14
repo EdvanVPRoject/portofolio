@@ -14,22 +14,29 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://edvan-portofolio.vercel.app"),
-  title: "Edvan Nuriana Putra Septia, S.Kom. — Fullstack Developer, Data Automation & QA Engineer",
+  title: "Edvan Nuriana Putra Septia, S.Kom. — IT System & Data Automation, Fullstack Developer & QA Engineer",
   description:
-    "Portofolio Resmi Edvan Nuriana Putra Septia, S.Kom. Lulusan S1 Sistem Komputer UNIKOM (IPK 3.53). Spesialisasi Fullstack Web & Mobile (React 19, Next.js 15, Node.js, Flutter), Quality Assurance (QA, Unit & API Testing), serta Data Automation (Python, SQL, Tableau, Excel).",
+    "Portofolio Resmi Edvan Nuriana Putra Septia, S.Kom. Lulusan S1 Sistem Komputer UNIKOM (IPK 3.53), saat ini IT System & Data Automation Intern di PT Garudafood Putra Putri Jaya Tbk (Nov 2026–Mei 2027). Spesialisasi Fullstack Web & Mobile (React 19, Next.js, TypeScript, Cloudflare Workers/D1, Flutter), Data Automation & BI (Excel, Power BI, Python, Google Apps Script, SQL), serta QA Testing (Vitest, API Testing).",
   keywords: [
     "Edvan Nuriana Putra Septia",
     "Edvan Nuriana",
+    "Garudafood",
+    "IT System & Data Automation",
     "Fullstack Developer",
     "Quality Assurance Engineer",
     "QA Tester",
     "Data Analyst",
     "Data Automation",
+    "Power BI",
     "Software Engineer",
     "Mobile Developer",
     "Flutter",
     "Next.js",
     "React 19",
+    "Cloudflare Workers",
+    "Cloudflare D1",
+    "Google Apps Script",
+    "Vitest",
     "Node.js",
     "Python",
     "SQL",
@@ -39,9 +46,9 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Edvan Nuriana Putra Septia, S.Kom." }],
   openGraph: {
-    title: "Edvan Nuriana Putra Septia, S.Kom. — Fullstack Developer, Data Automation & QA Engineer",
+    title: "Edvan Nuriana Putra Septia, S.Kom. — IT System & Data Automation, Fullstack Developer & QA Engineer",
     description:
-      "Lulusan S1 Sistem Komputer UNIKOM (IPK 3.53). Siap bergabung Full-Time (On-Site / Hybrid / Remote) & kolaborasi proyek Web, Mobile, QA, dan Otomasi Data.",
+      "IT System & Data Automation Intern di PT Garudafood Putra Putri Jaya Tbk (Nov 2026–Mei 2027) · Lulusan S1 Sistem Komputer UNIKOM (IPK 3.53). Terbuka untuk Freelance, kolaborasi teknis, & peluang Full-Time mulai Mei 2027.",
     type: "website",
     locale: "id_ID",
   },

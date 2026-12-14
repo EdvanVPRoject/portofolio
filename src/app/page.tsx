@@ -697,33 +697,31 @@ const EXPERTISE_DATA: ExpertiseItem[] = [
     title: 'Fullstack Web & Cross-Platform App',
     subtitle: 'Web, Mobile & Desktop Architecture',
     iconName: 'code',
-    description:
-      'Membangun aplikasi web (React, Next.js, TypeScript, Node.js), mobile Flutter, dan desktop Python PyQt6.',
-    previewTags: ['ReactJS / React 19', 'Next.js 15', 'TypeScript & JS', 'NodeJS & REST API', 'Flutter'],
-    modalDetails: {
-      kicker: 'Fullstack Software Engineering · Web, Mobile & Desktop',
-      summary:
-        'Berpengalaman mengembangkan aplikasi dari tahap perancangan antarmuka (UI/UX), pembuatan arsitektur komponen frontend, integrasi REST API & backend, hingga deployment ke cloud edge (Cloudflare Workers & Vercel) maupun kompilasi aplikasi native.',
-      competencies: [
-        'Pengembangan aplikasi web modern berbasis komponen menggunakan React 19 (HackerRank Certified) dan Next.js 15 App Router.',
-        'Integrasi layanan backend, pembuatan endpoint REST API dengan Node.js & FastAPI, serta komunikasi real-time menggunakan WebSockets.',
-        'Pembangunan aplikasi mobile Android/iOS dengan Flutter (Dart) berarsitektur Offline-First (SQLite) dan manajemen state Riverpod/Provider.',
-        'Pengembangan aplikasi desktop Windows mandiri menggunakan Python (PyQt6) dengan asynchronous worker agar UI bebas freeze.',
-      ],
-      tools: [
-        'JavaScript (ES6+)',
-        'TypeScript',
-        'ReactJS / React 19',
-        'Next.js 15',
-        'NodeJS',
-        'REST API',
-        'HTML5 & CSS3',
-        'Tailwind CSS 4',
-        'Flutter & Dart',
-        'Python (PyQt6)',
-        'Git & GitHub',
-        'Cloudflare Workers',
-      ],
+      description:
+        'Membangun aplikasi web (React 19, Next.js, TypeScript, Vite, Cloudflare Workers/D1), mobile Flutter, dan desktop Python PyQt6.',
+      previewTags: ['React 19 & TypeScript', 'Next.js & Vite', 'Cloudflare Workers/D1', 'Tailwind CSS v4', 'Flutter'],
+      modalDetails: {
+        kicker: 'Fullstack Software Engineering · Web, Edge Serverless & Cross-Platform',
+        summary:
+          'Berpengalaman mengembangkan aplikasi dari tahap perancangan antarmuka (UI/UX) mobile-first & PWA, pembuatan arsitektur komponen frontend, integrasi Edge REST API & database serverless, hingga deployment ke Cloudflare Workers/D1 & Vercel maupun kompilasi aplikasi native.',
+        competencies: [
+          'Pengembangan aplikasi web modern & PWA mobile-first berbasis React 19 (HackerRank Certified), TypeScript, Tailwind CSS v4, Vite, Next.js, dan visualisasi data Recharts.',
+          'Pembangunan backend serverless & Edge REST API dengan Cloudflare Workers, Cloudflare D1 (SQLite serverless, upsert/indexing/batch queries), Node.js, FastAPI, dan WebSockets.',
+          'Pembangunan aplikasi mobile Android/iOS dengan Flutter (Dart) berarsitektur Offline-First (SQLite) dan manajemen state Riverpod/Provider.',
+          'Pengembangan aplikasi desktop Windows mandiri menggunakan Python (PyQt6) dengan asynchronous worker agar UI bebas freeze.',
+        ],
+        tools: [
+          'TypeScript (Strict) & JS (ES6+)',
+          'React 19 & Next.js',
+          'Vite & PWA Manifest',
+          'Tailwind CSS v4 & Recharts',
+          'Cloudflare Workers & D1',
+          'Wrangler CLI',
+          'Node.js & REST API',
+          'Flutter & Dart',
+          'Python (PyQt6)',
+          'Git & GitHub',
+        ],
       highlightMetric:
         '5 aplikasi telah dibangun dan dipublikasikan (EnInformasi Hub, ENDocLens-PDF, ENCLip, ENCross, ENLife) mencakup platform web, mobile Android, dan desktop Windows.',
       relatedProjectIds: ['eninformasi', 'endoclens-pdf', 'enclip', 'encross', 'enlife'],
@@ -735,23 +733,23 @@ const EXPERTISE_DATA: ExpertiseItem[] = [
     subtitle: 'Reliability, API Testing & Performance',
     iconName: 'shield',
     description:
-      'Pengujian Unit, API Testing dengan Postman, skenario UAT, pelacakan bug, dan profiling performa/memori.',
-    previewTags: ['Quality Assurance (QA)', 'API Testing (Postman)', 'Unit Testing', 'UAT', 'Lighthouse 100%'],
+      'Unit & parity testing dengan Vitest, TypeScript strict typechecking, API Testing (Postman), skenario UAT, dan profiling performa.',
+    previewTags: ['Vitest (Unit & Parity)', 'Quality Assurance (QA)', 'API Testing (Postman)', 'TS Strict Check', 'Lighthouse 100%'],
     modalDetails: {
       kicker: 'Quality Assurance (QA) & Software Testing',
       summary:
-        'Menerapkan pengujian perangkat lunak secara menyeluruh di setiap siklus pengembangan untuk memastikan seluruh fitur berjalan sesuai spesifikasi bisnis, bebas regresi, aman dari kebocoran memori, dan memiliki performa tinggi.',
+        'Menerapkan pengujian perangkat lunak secara menyeluruh di setiap siklus pengembangan untuk memastikan seluruh fitur dan perhitungan data berjalan akurat sesuai spesifikasi bisnis, bebas regresi, aman dari kebocoran memori, dan memiliki performa tinggi.',
       competencies: [
+        'Penulisan dan eksekusi Unit Testing & Parity Testing menggunakan Vitest serta validasi TypeScript strict typechecking untuk menjaga konsistensi logika bisnis dan kalkulasi data.',
         'Pengujian endpoint REST API menggunakan Postman (validasi status code, payload JSON, autentikasi, error handling, dan waktu respons).',
-        'Pelaksanaan Functional Testing, Unit Testing, Integration Testing, serta penyusunan skenario uji dan User Acceptance Testing (UAT).',
-        'Audit performa aplikasi web menggunakan Google Lighthouse & Chrome DevTools hingga mencapai skor Core Web Vitals 99–100/100.',
-        'Pengujian stabilitas memori dan proses latar belakang pada aplikasi desktop & web (menjaga jejak RAM <50MB pada pemrosesan dokumen besar).',
+        'Pelaksanaan Functional Testing, Integration Testing, serta penyusunan skenario uji dan User Acceptance Testing (UAT).',
+        'Audit performa aplikasi web menggunakan Google Lighthouse & Chrome DevTools hingga mencapai skor Core Web Vitals 99–100/100 serta profiling stabilitas memori (<50MB).',
       ],
       tools: [
+        'Vitest (Unit & Parity Testing)',
+        'TypeScript Strict Typechecking',
         'Quality Assurance (QA)',
-        'Software Testing',
         'API Testing (Postman)',
-        'Unit Testing',
         'User Acceptance Testing (UAT)',
         'ESLint & Static Analysis',
         'Chrome DevTools Profiling',
@@ -770,32 +768,32 @@ const EXPERTISE_DATA: ExpertiseItem[] = [
     subtitle: 'Operational ETL, Database & Business BI',
     iconName: 'chart',
     description:
-      'Perancangan database SQL/Firebase, otomasi laporan Python & Excel (XLOOKUP/Pivot), serta dashboard Tableau.',
-    previewTags: ['Data Automation / ETL', 'SQL / MySQL', 'Tableau Dashboard', 'Excel Advanced', 'Firebase DB'],
+      'Otomasi data & sistem pelaporan (Excel, Power BI, Google Apps Script, SheetJS, Python openpyxl), SQL/Cloudflare D1, dan dashboard Recharts/Tableau.',
+    previewTags: ['Power BI & Excel', 'Google Apps Script', 'SheetJS & Python', 'Cloudflare D1 / SQL', 'Recharts & Tableau'],
     modalDetails: {
       kicker: 'IT Systems, Data Automation & Business Intelligence',
       summary:
-        'Mengotomatisasi proses pengumpulan, pembersihan, dan pengolahan data operasional (ETL) dari berbagai sumber menjadi laporan terstruktur dan dashboard visual interaktif untuk mempercepat pengambilan keputusan.',
+        'Mengotomatisasi proses pengumpulan, validasi, audit, dan pengolahan data operasional (ETL) dari spreadsheet dan database menjadi sistem pelaporan terstruktur dan dashboard BI interaktif untuk mempercepat pengambilan keputusan.',
       competencies: [
-        'Perancangan skema database relasional dan penulisan kueri SQL (MySQL, PostgreSQL, SQLite) untuk agregasi, join kompleks, dan pelaporan data.',
-        'Otomatisasi pengolahan data dan pembuatan sistem Auto Report menggunakan skrip Python serta formula Microsoft Excel tingkat lanjut (XLOOKUP, INDEX-MATCH, PivotTable).',
-        'Visualisasi metrik operasional dan tren kinerja ke dalam dashboard interaktif menggunakan Tableau, Chart.js, dan fl_chart.',
+        'Perancangan skema database SQL & Cloudflare D1 (SQLite serverless) dengan optimasi upsert, indexing, dan batch queries untuk performa tinggi.',
+        'Integrasi & otomasi data 2-arah menggunakan Google Sheets, Google Apps Script (Web App API), SheetJS (xlsx — parsing & export Excel berumus), serta Python (openpyxl — generator template & audit data).',
+        'Visualisasi metrik operasional dan tren kinerja ke dalam dashboard interaktif menggunakan Power BI, Recharts, Tableau, dan Microsoft Excel tingkat lanjut (XLOOKUP, PivotTable).',
         'Sinkronisasi data operasional lapangan secara real-time menggunakan Firebase Realtime Database dan penyimpanan lokal terstruktur.',
       ],
       tools: [
-        'Data Analysis',
-        'Data Automation / ETL',
-        'Dashboard Reporting',
-        'Tableau',
+        'Microsoft Excel (Advanced & Formula)',
+        'Power BI & Tableau',
+        'Recharts (Data Visualization)',
+        'Google Sheets & Google Apps Script',
+        'SheetJS (xlsx)',
+        'Python (openpyxl, Pandas, Scikit-Learn)',
+        'Cloudflare D1 (SQLite Serverless)',
         'SQL / MySQL / PostgreSQL',
-        'Database Management',
-        'SQLite & Firebase Realtime DB',
-        'Microsoft Excel (XLOOKUP, PivotTable)',
-        'Python (Pandas, Scikit-Learn)',
-        'Exploratory Data Analysis (EDA)',
+        'Firebase Realtime DB',
+        'Data Automation / ETL',
       ],
       highlightMetric:
-        'Sertifikasi Cisco Data Analytics Essentials, Spesialisasi 8 Kursus Microsoft Excel (Coursera), dan publikasi jurnal riset klasifikasi data medis di Komputika.',
+        'Aktif sebagai IT System & Data Automation Intern di PT Garudafood Putra Putri Jaya Tbk, didukung sertifikasi Cisco Data Analytics Essentials & Spesialisasi 8 Kursus Excel (Coursera).',
       relatedProjectIds: ['liver-ml', 'smart-pos', 'enlife'],
     },
   },
@@ -844,34 +842,34 @@ interface SkillKeywordItem {
 
 const SKILL_KEYWORDS: SkillKeywordItem[] = [
   // 1. Fullstack & Web (8 Items: 4 + 4 for perfect 2x2 grid symmetry)
-  { name: 'TypeScript & JS (ES6+)', role: 'Bahasa Utama Web Type-Safe', domain: 'fullstack', group: 'Bahasa & Backend Runtime' },
-  { name: 'Node.js & REST API', role: 'Layanan Server & Integrasi API', domain: 'fullstack', group: 'Bahasa & Backend Runtime' },
-  { name: 'Python (FastAPI & PyQt6)', role: 'Backend API & Aplikasi Desktop', domain: 'fullstack', group: 'Bahasa & Backend Runtime' },
+  { name: 'TypeScript (Strict) & JS', role: 'Bahasa Utama Web Type-Safe', domain: 'fullstack', group: 'Bahasa & Backend Runtime' },
+  { name: 'Cloudflare Workers & Wrangler', role: 'Edge REST API & Deployment', domain: 'fullstack', group: 'Bahasa & Backend Runtime' },
+  { name: 'Node.js & Python (FastAPI)', role: 'Backend API & Aplikasi Desktop', domain: 'fullstack', group: 'Bahasa & Backend Runtime' },
   { name: 'Git & GitHub Workflow', role: 'Version Control & Kolaborasi Tim', domain: 'fullstack', group: 'Bahasa & Backend Runtime' },
-  { name: 'ReactJS / React 19', role: 'Library Antarmuka Web Modern', domain: 'fullstack', group: 'Framework Web & Mobile UI' },
-  { name: 'Next.js 15 App Router', role: 'Framework Fullstack Produksi', domain: 'fullstack', group: 'Framework Web & Mobile UI' },
+  { name: 'React 19 & Vite (PWA)', role: 'Antarmuka Web Mobile-First', domain: 'fullstack', group: 'Framework Web & Mobile UI' },
+  { name: 'Next.js App Router', role: 'Framework Fullstack Produksi', domain: 'fullstack', group: 'Framework Web & Mobile UI' },
+  { name: 'Tailwind CSS v4 & Recharts', role: 'UI Presisi & Visualisasi Data', domain: 'fullstack', group: 'Framework Web & Mobile UI' },
   { name: 'Flutter & Dart', role: 'Aplikasi Mobile Android / iOS', domain: 'fullstack', group: 'Framework Web & Mobile UI' },
-  { name: 'Tailwind CSS & HTML5/CSS3', role: 'Desain UI Responsif & Presisi', domain: 'fullstack', group: 'Framework Web & Mobile UI' },
 
   // 2. QA & Software Testing (8 Items: 4 + 4 for perfect 2x2 grid symmetry)
+  { name: 'Vitest (Unit & Parity Test)', role: 'Uji Modul & Konsistensi Data', domain: 'qa', group: 'Metode Pengujian Kualitas' },
   { name: 'Quality Assurance (QA)', role: 'Standar Mutu Perangkat Lunak', domain: 'qa', group: 'Metode Pengujian Kualitas' },
-  { name: 'Unit & Integration Testing', role: 'Uji Modul & Logika Kode Inti', domain: 'qa', group: 'Metode Pengujian Kualitas' },
   { name: 'User Acceptance Test (UAT)', role: 'Validasi Kebutuhan Pengguna', domain: 'qa', group: 'Metode Pengujian Kualitas' },
-  { name: 'Functional & Regression', role: 'Uji Fitur & Cegah Bug Berulang', domain: 'qa', group: 'Metode Pengujian Kualitas' },
+  { name: 'TypeScript Strict Check', role: 'Validasi Tipe & Cegah Regresi', domain: 'qa', group: 'Metode Pengujian Kualitas' },
   { name: 'Postman (API Testing)', role: 'Validasi Endpoint & Payload JSON', domain: 'qa', group: 'Tools & Audit Performa' },
   { name: 'Google Lighthouse Audit', role: 'Audit Core Web Vitals 100%', domain: 'qa', group: 'Tools & Audit Performa' },
   { name: 'Chrome DevTools Profiling', role: 'Inspeksi Network & Runtime', domain: 'qa', group: 'Tools & Audit Performa' },
   { name: 'Debugging & Memory Audit', role: 'Pelacakan Bug & Efisiensi RAM', domain: 'qa', group: 'Tools & Audit Performa' },
 
   // 3. Data Automation & Database (8 Items: 4 + 4 for perfect 2x2 grid symmetry)
-  { name: 'SQL (PostgreSQL & MySQL)', role: 'Database Relasional & Kueri', domain: 'data', group: 'Database & Penyimpanan' },
-  { name: 'SQLite (Offline-First DB)', role: 'Penyimpanan Lokal Mobile Cepat', domain: 'data', group: 'Database & Penyimpanan' },
+  { name: 'Cloudflare D1 & SQLite', role: 'Serverless SQL, Upsert & Batch', domain: 'data', group: 'Database & Penyimpanan' },
+  { name: 'SQL (PostgreSQL & MySQL)', role: 'Database Relasional & Indexing', domain: 'data', group: 'Database & Penyimpanan' },
   { name: 'Firebase Realtime DB', role: 'Sinkronisasi Data Cloud Live', domain: 'data', group: 'Database & Penyimpanan' },
-  { name: 'Database Management', role: 'Perancangan Skema & Indexing', domain: 'data', group: 'Database & Penyimpanan' },
+  { name: 'Google Sheets & Apps Script', role: 'Web App API & Sinkron 2-Arah', domain: 'data', group: 'Database & Penyimpanan' },
+  { name: 'Power BI & Tableau', role: 'Dashboard & Business Intelligence', domain: 'data', group: 'Otomasi, Analitik & BI' },
+  { name: 'Microsoft Excel & SheetJS', role: 'Parsing & Export Excel Berumus', domain: 'data', group: 'Otomasi, Analitik & BI' },
+  { name: 'Python (openpyxl & Pandas)', role: 'Generator Template & Audit Data', domain: 'data', group: 'Otomasi, Analitik & BI' },
   { name: 'Data Automation / ETL', role: 'Otomatisasi Alur & Olah Data', domain: 'data', group: 'Otomasi, Analitik & BI' },
-  { name: 'Tableau & Dashboard BI', role: 'Visualisasi Metrik Operasional', domain: 'data', group: 'Otomasi, Analitik & BI' },
-  { name: 'Excel (XLOOKUP & Pivot)', role: 'Otomasi Laporan & Analisis', domain: 'data', group: 'Otomasi, Analitik & BI' },
-  { name: 'Python (Pandas & Scikit)', role: 'Eksplorasi Data & Klasifikasi ML', domain: 'data', group: 'Otomasi, Analitik & BI' },
 
   // 4. Network, IoT & AI (8 Items: 4 + 4 for perfect 2x2 grid symmetry)
   { name: 'Cisco CCNA (Routing/Switch)', role: 'Arsitektur Jaringan LAN / WAN', domain: 'network-ai', group: 'Infrastruktur Jaringan & IoT' },
@@ -1297,7 +1295,7 @@ export default function PortfolioPage() {
             <div className="space-y-5 sm:space-y-6 lg:col-span-7 xl:col-span-8 flex flex-col justify-between">
               <div className="space-y-3.5 sm:space-y-5">
                 <p className="animate-fade-in-up hidden sm:block font-mono text-xs tracking-wide text-zinc-400">
-                  Software Engineer · S1 Sistem Komputer UNIKOM
+                  IT System &amp; Data Automation Intern @ Garudafood · S1 Sistem Komputer UNIKOM
                 </p>
 
                 <div className="animate-fade-in-up delay-75">
@@ -1307,7 +1305,7 @@ export default function PortfolioPage() {
                 </div>
 
                 <p className="animate-fade-in-up delay-150 text-sm sm:text-base leading-relaxed text-zinc-400">
-                  Saya <strong className="text-zinc-200 font-medium">Edvan Nuriana Putra Septia</strong>, lulusan S1 Sistem Komputer UNIKOM Bandung (IPK 3.53). Fokus utama saya di pengembangan perangkat lunak (TypeScript, React, Next.js, Python, Flutter), didukung pengalaman QA testing, pengolahan data SQL/Excel, serta riset IoT dan Computer Vision.
+                  Saya <strong className="text-zinc-200 font-medium">Edvan Nuriana Putra Septia</strong>, lulusan S1 Sistem Komputer UNIKOM Bandung (IPK 3.53) yang saat ini menjalani program magang 6 bulan sebagai <strong className="text-zinc-200 font-medium">IT System &amp; Data Automation Intern di PT Garudafood Putra Putri Jaya Tbk</strong> (Nov 2026–Mei 2027). Fokus utama saya di pengembangan perangkat lunak (React 19, TypeScript, Next.js, Cloudflare Workers/D1, Flutter), otomasi data &amp; BI (Excel, Power BI, Python, Google Apps Script, SQL), serta QA testing.
                 </p>
 
                 {/* CTA Group */}
@@ -1395,7 +1393,7 @@ export default function PortfolioPage() {
                     Edvan Nuriana Putra Septia, S.Kom.
                   </h2>
                   <p className="mt-0.5 text-[11px] sm:text-xs text-zinc-400">
-                    Bandung / Sumedang · Siap Full-Time &amp; Remote
+                    IT System &amp; Data Automation Intern · Garudafood (Nov 2026–Mei 2027)
                   </p>
                 </div>
               </div>
@@ -1425,8 +1423,12 @@ export default function PortfolioPage() {
                 </div>
                 <div className="grid grid-cols-1 gap-2 text-zinc-400">
                   <div className="flex items-start justify-between gap-3">
+                    <span className="text-zinc-500 shrink-0">Status Saat Ini:</span>
+                    <span className="text-right font-medium text-emerald-300">Magang di Garudafood (Nov 2026 – Mei 2027)</span>
+                  </div>
+                  <div className="flex items-start justify-between gap-3">
                     <span className="text-zinc-500 shrink-0">Ketersediaan:</span>
-                    <span className="text-right font-medium text-zinc-200">Full-Time, Kontrak &amp; Freelance</span>
+                    <span className="text-right font-medium text-zinc-200">Full-Time mulai Mei 2027 · Terbuka Freelance</span>
                   </div>
                   <div className="flex items-start justify-between gap-3">
                     <span className="text-zinc-500 shrink-0">Mobilitas:</span>
@@ -1469,9 +1471,51 @@ export default function PortfolioPage() {
               {/* Pengalaman & Kontribusi Praktis */}
               <div className="space-y-2.5">
                 <p className="font-mono text-[11px] uppercase tracking-wider text-zinc-500">
-                  Jejak Praktis &amp; Kontribusi
+                  Pengalaman &amp; Jejak Praktis
                 </p>
                 <div className="grid gap-3 sm:grid-cols-2">
+                  {/* Pengalaman Industri Aktif: Garudafood */}
+                  <div className="sm:col-span-2 rounded-xl border border-emerald-500/30 bg-zinc-950/75 p-4 space-y-2.5">
+                    <div className="flex flex-wrap items-start justify-between gap-2">
+                      <div>
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="text-xs sm:text-sm font-semibold text-zinc-100">
+                            IT System &amp; Data Automation Intern
+                          </span>
+                          <span className="inline-flex items-center gap-1 rounded-md border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] font-medium text-emerald-300">
+                            <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                            Aktif · Program 6 Bulan
+                          </span>
+                        </div>
+                        <p className="mt-0.5 text-xs font-medium text-zinc-300">
+                          PT Garudafood Putra Putri Jaya Tbk
+                        </p>
+                      </div>
+                      <span className="font-mono text-[10px] text-zinc-400 shrink-0">
+                        15 Nov 2026 — Mei 2027
+                      </span>
+                    </div>
+                    <p className="text-xs leading-relaxed text-zinc-400">
+                      Mengembangkan sistem web operasional mobile-first/PWA (React 19, TypeScript, Tailwind CSS v4, Vite, Recharts) dengan backend serverless Cloudflare Workers &amp; D1 (SQLite), mengotomatisasi pelaporan &amp; audit data lintas Microsoft Excel, Power BI, Google Sheets/Apps Script (API 2-arah), SheetJS, dan Python (<code className="text-zinc-300">openpyxl</code>), serta menjaga keandalan kode melalui Vitest (unit &amp; parity testing), TypeScript strict check, dan deployment Wrangler CLI.
+                    </p>
+                    <div className="flex flex-wrap gap-1.5 pt-0.5">
+                      {[
+                        'React 19 & TypeScript',
+                        'Cloudflare Workers & D1',
+                        'Power BI & Excel',
+                        'Google Apps Script',
+                        'SheetJS & Python',
+                        'Vitest & Wrangler',
+                      ].map((tag) => (
+                        <span
+                          key={tag}
+                          className="rounded-md border border-zinc-800 bg-zinc-900/80 px-2 py-0.5 font-mono text-[10px] text-zinc-300"
+                        >
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
                   <div className="rounded-xl border border-zinc-800/80 bg-zinc-950/50 p-4 space-y-1.5">
                     <div className="flex items-center justify-between gap-2">
                       <span className="text-xs font-semibold text-zinc-100">Product Builder &amp; Fullstack</span>
@@ -2163,7 +2207,7 @@ export default function PortfolioPage() {
                   Kontak &amp; Pesan
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-zinc-400">
-                  Terbuka untuk peluang kerja <strong className="text-zinc-200 font-medium">Full-Time</strong>, kontrak, proyek <strong className="text-zinc-200 font-medium">Freelance</strong>, maupun kolaborasi riset. Hubungi langsung lewat WhatsApp atau email, atau kirim pesan melalui formulir di samping.
+                  Saat ini sedang menjalani program magang 6 bulan di <strong className="text-zinc-200 font-medium">PT Garudafood Putra Putri Jaya Tbk</strong> (Nov 2026–Mei 2027). Terbuka untuk proyek <strong className="text-zinc-200 font-medium">Freelance</strong>, kolaborasi riset/teknis, maupun diskusi peluang <strong className="text-zinc-200 font-medium">Full-Time</strong> mulai Mei 2027. Hubungi langsung lewat WhatsApp atau email, atau kirim pesan melalui formulir di samping.
                 </p>
               </div>
 
